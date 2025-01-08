@@ -27,8 +27,6 @@ namespace GroupingChallenge
 		double currentBestFitness = numeric_limits<double>::max();
 		vector<int> currentBest;
 		GeneticAlgorithm geneticAlgorithm;
-
-		mt19937* randomEngine;
 	};
 }
 

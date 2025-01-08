@@ -11,7 +11,7 @@ struct Random {
 };
 
 inline std::random_device rnd;
-std::mt19937 Random::generator = std::mt19937(rnd());
+inline std::mt19937 Random::generator = std::mt19937(rnd());
 
 
 #endif //RANDOM_H

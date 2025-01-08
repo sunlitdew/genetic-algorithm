@@ -1,6 +1,7 @@
 #include "GaussianGroupingEvaluatorFactory.h"
 #include "GroupingEvaluator.h"
 #include "Optimizer.h"
+#include "../GeneticAlgorithm/Constants.h"
 
 using namespace GroupingChallenge;
 
@@ -26,7 +27,7 @@ int main()
 
 	optimizer.initialize();
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < maxGenerations; i++)
 	{
 		optimizer.runIteration();
 	}

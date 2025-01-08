@@ -12,7 +12,7 @@
 using namespace GroupingChallenge;
 
 struct GeneticAlgorithm {
-    GeneticAlgorithm(const GroupingEvaluator &evaluator, std::mt19937 &generator);
+    GeneticAlgorithm(const GroupingEvaluator &evaluator);
     void reset();
     void timeTick();
     void reevaluate();
@@ -23,8 +23,6 @@ private:
     GroupingEvaluator evaluator;
     SharedPointer<Member> currentBest;
     double currentBestScore = numeric_limits<double>::max();
-
-    std::mt19937* generator;
 };
 
 

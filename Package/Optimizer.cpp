@@ -2,15 +2,12 @@
 
 #include <iostream>
 #include <../GeneticAlgorithm/Constants.h>
+#include <../GeneticAlgorithm/Random.h>
 
 using namespace GroupingChallenge;
 
 Optimizer::Optimizer(GroupingEvaluator& evaluator)
-	: evaluator(evaluator), geneticAlgorithm(GeneticAlgorithm(evaluator, *randomEngine)) {
-	random_device seedGenerator;
-	randomEngine = new std::mt19937();
-	randomEngine->seed(seedGenerator());
-}
+	: evaluator(evaluator), geneticAlgorithm(GeneticAlgorithm(evaluator)){}
 
 void Optimizer::initialize()
 {
@@ -22,27 +19,9 @@ void Optimizer::initialize()
 
 void Optimizer::runIteration()
 {
-	for (int i = 0; i < maxGenerations; i++) {
-		geneticAlgorithm.timeTick();
-		currentBest = geneticAlgorithm.getCurrentBest().getGenes();
-		currentBestFitness = geneticAlgorithm.getCurrentBest().evaluate(evaluator);
-	}
+	geneticAlgorithm.timeTick();
+	currentBest = geneticAlgorithm.getCurrentBest().getGenes();
+	currentBestFitness = geneticAlgorithm.getCurrentBest().evaluate(evaluator);
 
 	std::cout<<"Best Fitness: "<<currentBestFitness<<std::endl;
-
-	vector<int> candidate(evaluator.getNumberOfPoints());
-
-	uniform_int_distribution candidateDistribution(evaluator.getLowerBound(), evaluator.getUpperBound());
-
-	for (int & i : candidate)
-	{
-		i = candidateDistribution(randomEngine);
-	}
-
-	if (const double candidateFitness = evaluator.evaluate(candidate); candidateFitness < currentBestFitness)
-	{
-		currentBest = candidate;
-		currentBestFitness = candidateFitness;
-	}
-	std::cout << "Random solution:" << currentBestFitness << std::endl;
 }

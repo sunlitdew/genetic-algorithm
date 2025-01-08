@@ -11,16 +11,16 @@
 
 
 struct Member {
-    Member(int numberOfGenes, int numberOfGroups, std::mt19937 &randomEngine);
+    Member(int numberOfGenes, int numberOfGroups);
     Member(const Member &other);
     Member(Member &&other) noexcept;
     Member &operator=(const Member &other);
     Member &operator=(Member &&other) noexcept;
 
 
-    std::pair<Member,Member> cross(Member &otherParent, std::mt19937 &randomEngine);
+    std::pair<Member,Member> cross(Member &otherParent);
 
-    void mutate(std::mt19937 &randomEngine);
+    void mutate();
 
     std::vector<int> getGenes() const;
 

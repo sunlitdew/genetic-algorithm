@@ -4,14 +4,15 @@
 
 #include "GeneticAlgorithm.h"
 #include "Constants.h"
+#include "Random.h"
 #include "../SharedPointer/SharedPointer.h"
 
-GeneticAlgorithm::GeneticAlgorithm(const GroupingEvaluator &evaluator, std::mt19937 &generator) :
-  evaluator(evaluator),currentBest(SharedPointer<Member>(nullptr)), generator(&generator) {
+GeneticAlgorithm::GeneticAlgorithm(const GroupingEvaluator &evaluator) :
+  evaluator(evaluator),currentBest(SharedPointer<Member>(nullptr)) {
     vector<SharedPointer<Member>> population;
     population.reserve(populationSize);
     for (int i = 0; i < populationSize; i++) {
-        auto member = Member(evaluator.getNumberOfPoints(),evaluator.getUpperBound(),generator);
+        auto member = Member(evaluator.getNumberOfPoints(),evaluator.getUpperBound());
         population.emplace_back(member);
     }
     this->population = population;
@@ -22,7 +23,7 @@ void GeneticAlgorithm::reset() {
     vector<SharedPointer<Member>> population;
     population.reserve(populationSize);
     for (int i = 0; i < populationSize; i++) {
-        auto member = Member(evaluator.getNumberOfPoints(),evaluator.getUpperBound(),*generator);
+        auto member = Member(evaluator.getNumberOfPoints(),evaluator.getUpperBound());
         population.emplace_back(member);
     }
     this->population = population;
@@ -36,20 +37,20 @@ void GeneticAlgorithm::timeTick() {
     std::vector<SharedPointer<Member>> newPopulation;
     newPopulation.reserve(populationSize);
     while (newPopulation.size() < populationSize) {
-        int index1 = randomIndex(*generator);
-        int index2 = randomIndex(*generator);
+        int index1 = randomIndex(Random::generator);
+        int index2 = randomIndex(Random::generator);
         Member parent1 = *population[index1];
         if (parent1.evaluate(evaluator) > population[index2]->evaluate(evaluator)) {
             parent1 = *population[index2];
         }
-        index1 = randomIndex(*generator);
-        index2 = randomIndex(*generator);
+        index1 = randomIndex(Random::generator);
+        index2 = randomIndex(Random::generator);
         Member parent2 = *population[index1];
         if (parent2.evaluate(evaluator) > population[index2]->evaluate(evaluator)) {
             parent2 = *population[index2];
         }
-        if (chance(*generator) < crossRate) {
-            auto [child1, child2] = parent1.cross(parent2, *generator);
+        if (chance(Random::generator) < crossRate) {
+            auto [child1, child2] = parent1.cross(parent2);
             newPopulation.emplace_back(child1);
             newPopulation.emplace_back(child2);
         }
