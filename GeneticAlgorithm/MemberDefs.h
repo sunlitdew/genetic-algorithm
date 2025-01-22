@@ -17,6 +17,9 @@ struct DoNothingMutate;
 struct DoNothingCross;
 using DoNothingMember = Member<DoNothingMutate, DoNothingCross>;
 
+struct DifferentCross;
+using DifferentMember = Member<SimpleMutate, DifferentCross>;
+
 
 
 struct SimpleMutate {
@@ -34,10 +37,10 @@ struct SimpleCross {
     (auto &firstParent, auto &otherParent) const {
         Member<SimpleMutate,SimpleCross> child1 = firstParent;
         Member<SimpleMutate,SimpleCross> child2 = otherParent;
-        const int firstSize = firstParent.getGenes().size();
-        const int secondSize = otherParent.getGenes().size();
-        auto firstGenes = child1.getGenes();
-        auto secondGenes = child2.getGenes();
+        const int firstSize = firstParent.getSolution().size();
+        const int secondSize = otherParent.getSolution().size();
+        auto firstGenes = child1.getSolution();
+        auto secondGenes = child2.getSolution();
         if (firstSize > secondSize) {
             return otherParent.cross(firstParent);
         }
@@ -62,6 +65,27 @@ struct DoNothingCross {
     }
 };
 
-
+struct DifferentCross {
+    auto operator()
+    (auto &firstParent, auto &otherParent) const {
+        Member<SimpleMutate,DifferentCross> child1 = firstParent;
+        Member<SimpleMutate,DifferentCross> child2 = otherParent;
+        const int firstSize = firstParent.getSolution().size();
+        const int secondSize = otherParent.getSolution().size();
+        auto firstGenes = child1.getSolution();
+        auto secondGenes = child2.getSolution();
+        if (firstSize > secondSize) {
+            return otherParent.cross(firstParent);
+        }
+        for (int i = 0; i < firstSize; ++i) {
+            if (Random::probabilityCheck(0.5)) {
+                std::swap(firstGenes[i], secondGenes[i]);
+            }
+        }
+        child1.mutate();
+        child2.mutate();
+        return std::make_pair(child1, child2);
+    }
+};
 
 #endif //MEMBERDEFS_H

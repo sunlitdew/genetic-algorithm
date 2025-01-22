@@ -10,10 +10,8 @@ add_executable(TEP_Project
         Package/GaussianGroupingEvaluatorFactory.cpp
         Package/GaussianDistribution.cpp
         Package/Dimension.cpp
-        Package/Optimizer.cpp
         Package/Point.cpp
         Package/GroupingEvaluator.cpp
-        GeneticAlgorithm/GeneticAlgorithm.cpp
         GeneticAlgorithm/GeneticAlgorithm.h
         GeneticAlgorithm/Constants.h
         SharedPointer/SharedPointer.h

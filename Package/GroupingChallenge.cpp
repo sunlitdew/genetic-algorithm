@@ -16,14 +16,21 @@ int main()
 
 	GroupingEvaluator* evaluator = evaluatorFactory.createEvaluator();
 
-	Optimizer optimizer(*evaluator);
+	Optimizer<GeneticAlgorithm<SimpleMember>> optimizer(*evaluator);
 
 	optimizer.initialize();
+
+	Optimizer<GeneticAlgorithm<DifferentMember>> optimizer2(*evaluator);
+
+	optimizer2.initialize();
 
 	for (int i = 0; i < maxGenerations; i++)
 	{
 		std::cout << "Generation " << i + 1 << ": ";
 		optimizer.runIteration();
+		std::cout << ", ";
+		optimizer2.runIteration();
+		std::cout << std::endl;
 	}
 
 	delete evaluator;

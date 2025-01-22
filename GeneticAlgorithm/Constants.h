@@ -8,7 +8,7 @@
 constexpr double mutationRate = 0.05;
 constexpr double crossRate = 0.5;
 constexpr int populationSize = 1000;
-constexpr int maxGenerations = 500;
+constexpr int maxGenerations = 100;
 
 
 #endif //CONSTANTS_H

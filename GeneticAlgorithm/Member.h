@@ -34,7 +34,7 @@ struct Member {
 
     void mutate() { mutateStrategy()(this->genes, geneDistribution);}
 
-    [[nodiscard]] std::vector<int>& getGenes();
+    [[nodiscard]] std::vector<int>& getSolution();
 
     [[nodiscard]] double evaluate(const GroupingChallenge::GroupingEvaluator& evaluator) const {
         return evaluator.evaluate(genes);
@@ -92,7 +92,7 @@ auto Member<mutateStrategy,crossStrategy>::operator=(Member<otherMutate,otherCro
 }
 
 template <typename mutateStrategy, typename crossStrategy>
-std::vector<int>& Member<mutateStrategy, crossStrategy>::getGenes() {
+std::vector<int>& Member<mutateStrategy, crossStrategy>::getSolution() {
     return genes;
 }
 
