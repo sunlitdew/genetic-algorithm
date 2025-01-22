@@ -4,10 +4,11 @@
 
 #ifndef GENETICALGORITHM_H
 #define GENETICALGORITHM_H
-#include <GroupingEvaluator.h>
+#include "GroupingEvaluator.h"
 #include <vector>
 
 #include "Member.h"
+#include "MemberDefs.h"
 #include "../SharedPointer/SharedPointer.h"
 using namespace GroupingChallenge;
 
@@ -16,12 +17,12 @@ struct GeneticAlgorithm {
     void reset();
     void timeTick();
     void reevaluate();
-    Member getCurrentBest();
+    SimpleMember getCurrentBest();
 
 private:
-    std::vector<SharedPointer<Member>> population;
+    std::vector<SharedPointer<SimpleMember>> population;
     GroupingEvaluator evaluator;
-    SharedPointer<Member> currentBest;
+    SharedPointer<SimpleMember> currentBest;
     double currentBestScore = numeric_limits<double>::max();
 };
 

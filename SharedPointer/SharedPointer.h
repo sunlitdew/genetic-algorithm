@@ -4,6 +4,9 @@
 
 #ifndef MYSMARTPOINTER_H
 #define MYSMARTPOINTER_H
+#include <iostream>
+#include <ostream>
+
 #include "RefCounter.h"
 
 
@@ -31,9 +34,16 @@ public:
         counter->add();
     }
 
+    SharedPointer(SharedPointer &&other) noexcept {
+        this->pointer = other.pointer;
+        counter = other.counter;
+        other.pointer = nullptr;
+        other.counter = nullptr;
+    }
+
     ~SharedPointer()
     {
-        if (counter->dec() == 0)
+        if (counter != nullptr && counter->dec() == 0)
         {
             delete pointer;
             delete counter;
@@ -52,6 +62,21 @@ public:
         pointer = other.pointer;
         counter = other.counter;
         counter->add();
+        return *this;
+    }
+
+    SharedPointer& operator=(SharedPointer &&other)  noexcept {
+        if (this != &other) {
+            if (counter != nullptr && counter->dec() == 0)
+            {
+                delete pointer;
+                delete counter;
+            }
+            pointer = other.pointer;
+            counter = other.counter;
+            other.pointer = nullptr;
+            other.counter = nullptr;
+        }
         return *this;
     }
 

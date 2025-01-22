@@ -105,13 +105,6 @@ build CMakeFiles/TEP_Project.dir/GeneticAlgorithm/GeneticAlgorithm.cpp.obj: CXX_
   OBJECT_DIR = CMakeFiles\TEP_Project.dir
   OBJECT_FILE_DIR = CMakeFiles\TEP_Project.dir\GeneticAlgorithm
 
-build CMakeFiles/TEP_Project.dir/GeneticAlgorithm/Member.cpp.obj: CXX_COMPILER__TEP_Project_unscanned_Debug C$:/Users/Emilia/CLionProjects/TEP_Project/GeneticAlgorithm/Member.cpp || cmake_object_order_depends_target_TEP_Project
-  DEP_FILE = CMakeFiles\TEP_Project.dir\GeneticAlgorithm\Member.cpp.obj.d
-  FLAGS = -g -std=gnu++23 -fdiagnostics-color=always
-  INCLUDES = -IC:/Users/Emilia/CLionProjects/TEP_Project/Package
-  OBJECT_DIR = CMakeFiles\TEP_Project.dir
-  OBJECT_FILE_DIR = CMakeFiles\TEP_Project.dir\GeneticAlgorithm
-
 
 # =============================================================================
 # Link build statements for EXECUTABLE target TEP_Project
@@ -120,7 +113,7 @@ build CMakeFiles/TEP_Project.dir/GeneticAlgorithm/Member.cpp.obj: CXX_COMPILER__
 #############################################
 # Link the executable TEP_Project.exe
 
-build TEP_Project.exe: CXX_EXECUTABLE_LINKER__TEP_Project_Debug CMakeFiles/TEP_Project.dir/Package/GroupingChallenge.cpp.obj CMakeFiles/TEP_Project.dir/Package/GaussianGroupingEvaluatorFactory.cpp.obj CMakeFiles/TEP_Project.dir/Package/GaussianDistribution.cpp.obj CMakeFiles/TEP_Project.dir/Package/Dimension.cpp.obj CMakeFiles/TEP_Project.dir/Package/Optimizer.cpp.obj CMakeFiles/TEP_Project.dir/Package/Point.cpp.obj CMakeFiles/TEP_Project.dir/Package/GroupingEvaluator.cpp.obj CMakeFiles/TEP_Project.dir/GeneticAlgorithm/GeneticAlgorithm.cpp.obj CMakeFiles/TEP_Project.dir/GeneticAlgorithm/Member.cpp.obj
+build TEP_Project.exe: CXX_EXECUTABLE_LINKER__TEP_Project_Debug CMakeFiles/TEP_Project.dir/Package/GroupingChallenge.cpp.obj CMakeFiles/TEP_Project.dir/Package/GaussianGroupingEvaluatorFactory.cpp.obj CMakeFiles/TEP_Project.dir/Package/GaussianDistribution.cpp.obj CMakeFiles/TEP_Project.dir/Package/Dimension.cpp.obj CMakeFiles/TEP_Project.dir/Package/Optimizer.cpp.obj CMakeFiles/TEP_Project.dir/Package/Point.cpp.obj CMakeFiles/TEP_Project.dir/Package/GroupingEvaluator.cpp.obj CMakeFiles/TEP_Project.dir/GeneticAlgorithm/GeneticAlgorithm.cpp.obj
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\TEP_Project.dir

@@ -15,8 +15,10 @@ add_executable(TEP_Project
         Package/GroupingEvaluator.cpp
         GeneticAlgorithm/GeneticAlgorithm.cpp
         GeneticAlgorithm/GeneticAlgorithm.h
-        GeneticAlgorithm/Member.h
         GeneticAlgorithm/Constants.h
-        GeneticAlgorithm/Member.cpp
         SharedPointer/SharedPointer.h
-        GeneticAlgorithm/Random.h)
+        GeneticAlgorithm/Random.h
+        GeneticAlgorithm/Member.h
+        GeneticAlgorithm/MemberDefs.h
+        GeneticAlgorithm/MemberDefs.h
+)

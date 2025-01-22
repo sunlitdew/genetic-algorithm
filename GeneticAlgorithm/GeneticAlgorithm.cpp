@@ -8,11 +8,11 @@
 #include "../SharedPointer/SharedPointer.h"
 
 GeneticAlgorithm::GeneticAlgorithm(const GroupingEvaluator &evaluator) :
-  evaluator(evaluator),currentBest(SharedPointer<Member>(nullptr)) {
-    vector<SharedPointer<Member>> population;
+  evaluator(evaluator),currentBest(SharedPointer<SimpleMember>(nullptr)) {
+    vector<SharedPointer<SimpleMember>> population;
     population.reserve(populationSize);
     for (int i = 0; i < populationSize; i++) {
-        auto member = Member(evaluator.getNumberOfPoints(),evaluator.getUpperBound());
+        auto member = SimpleMember(evaluator.getNumberOfPoints(),evaluator.getUpperBound());
         population.emplace_back(member);
     }
     this->population = population;
@@ -20,10 +20,10 @@ GeneticAlgorithm::GeneticAlgorithm(const GroupingEvaluator &evaluator) :
 }
 
 void GeneticAlgorithm::reset() {
-    vector<SharedPointer<Member>> population;
+    vector<SharedPointer<SimpleMember>> population;
     population.reserve(populationSize);
     for (int i = 0; i < populationSize; i++) {
-        auto member = Member(evaluator.getNumberOfPoints(),evaluator.getUpperBound());
+        auto member = SimpleMember(evaluator.getNumberOfPoints(),evaluator.getUpperBound());
         population.emplace_back(member);
     }
     this->population = population;
@@ -32,24 +32,23 @@ void GeneticAlgorithm::reset() {
 
 
 void GeneticAlgorithm::timeTick() {
-    std::uniform_real_distribution chance(0.0, 1.0);
-    std::uniform_int_distribution randomIndex(0, populationSize - 1);
-    std::vector<SharedPointer<Member>> newPopulation;
+    const std::uniform_int_distribution indexDistribution(0, populationSize - 1);
+    std::vector<SharedPointer<SimpleMember>> newPopulation;
     newPopulation.reserve(populationSize);
     while (newPopulation.size() < populationSize) {
-        int index1 = randomIndex(Random::generator);
-        int index2 = randomIndex(Random::generator);
-        Member parent1 = *population[index1];
+        int index1 = Random::randomInt(indexDistribution);
+        int index2 = Random::randomInt(indexDistribution);
+        SimpleMember parent1 = *population[index1];
         if (parent1.evaluate(evaluator) > population[index2]->evaluate(evaluator)) {
             parent1 = *population[index2];
         }
-        index1 = randomIndex(Random::generator);
-        index2 = randomIndex(Random::generator);
-        Member parent2 = *population[index1];
+        index1 = Random::randomInt(indexDistribution);
+        index2 = Random::randomInt(indexDistribution);
+        SimpleMember parent2 = *population[index1];
         if (parent2.evaluate(evaluator) > population[index2]->evaluate(evaluator)) {
             parent2 = *population[index2];
         }
-        if (chance(Random::generator) < crossRate) {
+        if (Random::probabilityCheck(crossRate)) {
             auto [child1, child2] = parent1.cross(parent2);
             newPopulation.emplace_back(child1);
             newPopulation.emplace_back(child2);
@@ -73,7 +72,7 @@ void GeneticAlgorithm::reevaluate() {
     }
 }
 
-Member GeneticAlgorithm::getCurrentBest() {
+SimpleMember GeneticAlgorithm::getCurrentBest() {
     return *currentBest;
 }
 

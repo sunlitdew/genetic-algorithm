@@ -9,17 +9,10 @@ int main()
 {
 	GaussianGroupingEvaluatorFactory evaluatorFactory(5, 100);
 
-	evaluatorFactory
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0)
-		.addDimension(-100, 100, 1.0, 1.0);
+
+	for (int i = 0; i < 10; i++) {
+		evaluatorFactory.addDimension(-100, 100, 1.0, 1.0);
+	}
 
 	GroupingEvaluator* evaluator = evaluatorFactory.createEvaluator();
 
@@ -29,6 +22,7 @@ int main()
 
 	for (int i = 0; i < maxGenerations; i++)
 	{
+		std::cout << "Generation " << i + 1 << ": ";
 		optimizer.runIteration();
 	}
 

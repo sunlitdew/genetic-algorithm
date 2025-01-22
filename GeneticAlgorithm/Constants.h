@@ -5,10 +5,10 @@
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 
-constexpr double mutationRate = 0.2;
+constexpr double mutationRate = 0.05;
 constexpr double crossRate = 0.5;
 constexpr int populationSize = 1000;
-constexpr int maxGenerations = 80;
+constexpr int maxGenerations = 500;
 
 
 #endif //CONSTANTS_H

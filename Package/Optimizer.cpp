@@ -1,8 +1,7 @@
 #include "Optimizer.h"
 
 #include <iostream>
-#include <../GeneticAlgorithm/Constants.h>
-#include <../GeneticAlgorithm/Random.h>
+#include "../GeneticAlgorithm/Random.h"
 
 using namespace GroupingChallenge;
 

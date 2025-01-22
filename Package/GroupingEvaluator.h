@@ -18,16 +18,15 @@ namespace GroupingChallenge
 		double evaluate(const vector<int>* solution) const;
 		double evaluate(const vector<int>& solution) const;
 
-		int getNumberOfPoints() const { return static_cast<int>(points.size()); }
+		int getNumberOfPoints() const { return static_cast<int>(distances.size()); }
 
 		int getLowerBound() const { return 1; }
 		int getUpperBound() const { return numberOfGroups; }
 
 	private:
 		const double WRONG_VALUE = -1;
-
 		int numberOfGroups;
-		vector<Point> points;
+		vector<vector<double>> distances;
 	};
 }
 
